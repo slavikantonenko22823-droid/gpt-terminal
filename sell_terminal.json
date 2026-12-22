@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sellterminal:sell_terminal" },
+    "facing=south": { "model": "sellterminal:sell_terminal", "y": 180 },
+    "facing=west":  { "model": "sellterminal:sell_terminal", "y": 270 },
+    "facing=east":  { "model": "sellterminal:sell_terminal", "y": 90 }
+  }
+}

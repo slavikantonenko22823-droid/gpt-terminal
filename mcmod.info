@@ -1,0 +1,11 @@
+[
+{
+  "modid": "sellterminal",
+  "name": "Sell Terminal",
+  "description": "Player-to-player marketplace terminal with an in-inventory listing screen, custom computer model, and Never Enough Currency integration.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": ["EarthShop"],
+  "credits": "Uses Good Ol' Currency AccountCapability via reflection"
+}
+]

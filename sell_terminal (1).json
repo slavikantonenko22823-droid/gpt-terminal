@@ -1,0 +1,64 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "particle": "minecraft:blocks/iron_block",
+    "metal": "minecraft:blocks/iron_block",
+    "dark": "minecraft:blocks/coal_block",
+    "screen": "sellterminal:blocks/monitor_screen",
+    "keyboard": "sellterminal:blocks/keyboard",
+    "indicator": "minecraft:blocks/redstone_block"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 2, 16],
+      "faces": {
+        "down": {"texture": "#dark"}, "up": {"texture": "#metal"},
+        "north": {"texture": "#dark"}, "south": {"texture": "#metal"},
+        "west": {"texture": "#metal"}, "east": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [1, 2, 0], "to": [15, 4, 16],
+      "faces": {
+        "down": {"texture": "#dark"}, "up": {"texture": "#metal"},
+        "north": {"texture": "#metal"}, "south": {"texture": "#metal"},
+        "west": {"texture": "#metal"}, "east": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [6, 4, 10], "to": [10, 7, 12],
+      "faces": {
+        "down": {"texture": "#dark"}, "up": {"texture": "#metal"},
+        "north": {"texture": "#dark"}, "south": {"texture": "#metal"},
+        "west": {"texture": "#metal"}, "east": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [1, 6, 9], "to": [15, 16, 15],
+      "faces": {
+        "down": {"texture": "#dark"}, "up": {"texture": "#metal"},
+        "north": {"texture": "#screen", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#dark"},
+        "west": {"texture": "#metal"}, "east": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [2, 4.05, 2], "to": [14, 4.55, 8],
+      "faces": {
+        "down": {"texture": "#dark"},
+        "up": {"texture": "#keyboard", "uv": [0, 0, 16, 16]},
+        "north": {"texture": "#dark"}, "south": {"texture": "#dark"},
+        "west": {"texture": "#dark"}, "east": {"texture": "#dark"}
+      }
+    },
+    {
+      "from": [13.5, 3, 3], "to": [14.5, 4, 4],
+      "faces": {
+        "down": {"texture": "#dark"}, "up": {"texture": "#indicator"},
+        "north": {"texture": "#indicator"}, "south": {"texture": "#indicator"},
+        "west": {"texture": "#indicator"}, "east": {"texture": "#indicator"}
+      }
+    }
+  ]
+}

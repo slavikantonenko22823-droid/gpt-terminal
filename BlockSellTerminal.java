@@ -21,7 +21,8 @@ public class BlockSellTerminal extends Block {
     public BlockSellTerminal() {
         super(Material.IRON);
         setRegistryName(SellTerminalMod.MODID, "sell_terminal");
-        setTranslationKey(SellTerminalMod.MODID + ".sell_terminal");
+        // Minecraft 1.12.2 uses unlocalized names; setTranslationKey belongs to newer versions.
+        setUnlocalizedName(SellTerminalMod.MODID + ".sell_terminal");
         setHardness(3.0f);
         setResistance(10.0f);
         setCreativeTab(CreativeTabs.MISC);

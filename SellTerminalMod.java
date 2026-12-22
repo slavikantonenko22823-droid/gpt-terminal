@@ -19,6 +19,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -40,8 +41,14 @@ public class SellTerminalMod {
         configDir = new File(event.getModConfigurationDirectory(), MODID);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(Market.INSTANCE);
-        Bank.init();
         Market.load();
+    }
+
+    @Mod.EventHandler
+    public void postInit(FMLPostInitializationEvent event) {
+        // Never Enough Currency registers and injects ACCOUNT_DATA during init.
+        // By postInit all mods have completed that registration phase.
+        Bank.init();
     }
 
     @Mod.EventHandler

@@ -1,3 +1,17 @@
+name: Build Sell Terminal (Minecraft 1.12.2)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build mod JAR
@@ -10,13 +24,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '8'
-          cache: gradle
+          java-version: "8"
 
       - name: Set up Gradle 4.10.3
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '4.10.3'
+          gradle-version: "4.10.3"
 
       - name: Build with ForgeGradle
         run: gradle --no-daemon clean build
@@ -30,7 +43,7 @@ jobs:
             echo "Build finished but no JAR was found in build/libs/" >&2
             exit 1
           fi
-          printf 'Created artifact: %s\n' "${jars[@]}"
+          printf 'Created artifact: %s\\n' "${jars[@]}"
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4

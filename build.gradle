@@ -14,10 +14,6 @@ group = "com.sellterminal"
 archivesBaseName = "sellterminal-1.12.2"
 
 sourceCompatibility = targetCompatibility = '1.8'
-compileJava {
-    sourceCompatibility = targetCompatibility = '1.8'
-    options.encoding = 'UTF-8'
-}
 
 minecraft {
     version = "1.12.2-14.23.5.2847"
@@ -25,14 +21,57 @@ minecraft {
     mappings = "stable_39"
 }
 
+/*
+ * The GitHub repository currently stores Java sources and resource files in
+ * its root. Point Gradle at those files explicitly so they are included in
+ * the compiled mod instead of producing an empty JAR.
+ */
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include '*.java'
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
 processResources {
     inputs.property "version", project.version
     inputs.property "mcversion", project.minecraft.version
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
+
+    from('mcmod.info') {
         expand 'version': project.version, 'mcversion': project.minecraft.version
     }
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
+
+    from('sell_terminal.json') {
+        into 'assets/sellterminal/blockstates'
+    }
+    from('sell_terminal (1).json') {
+        into 'assets/sellterminal/models/block'
+        rename { 'sell_terminal.json' }
+    }
+    from('sell_terminal (2).json') {
+        into 'assets/sellterminal/models/item'
+        rename { 'sell_terminal.json' }
+    }
+    from('monitor_screen.png') {
+        into 'assets/sellterminal/textures/blocks'
+    }
+    from('keyboard.png') {
+        into 'assets/sellterminal/textures/blocks'
+    }
+    from('en_us.lang') {
+        into 'assets/sellterminal/lang'
+    }
+    from('ru_ru.lang') {
+        into 'assets/sellterminal/lang'
     }
 }
